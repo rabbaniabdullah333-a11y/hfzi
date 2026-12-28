@@ -1,0 +1,11 @@
+# Admin directory protection
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|log|bak|env|json|lock|ini)$">
+    Require all denied
+</FilesMatch>

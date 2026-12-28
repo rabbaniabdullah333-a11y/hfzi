@@ -1,0 +1,24 @@
+# robots.txt — Update Sitemap URL with your live HTTPS domain upon deployment
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /backups/
+Disallow: /logs/
+Disallow: /cart.php
+Disallow: /checkout.php
+Disallow: /wishlist.php
+Disallow: /login.php
+Disallow: /signup.php
+Disallow: /logout.php
+Disallow: /*?sort=
+Disallow: /*?page=
+Allow: /uploads/products/
+Allow: /uploads/categories/
+Allow: /uploads/banners/
+Allow: /assets/
+
+# Dynamic sitemap endpoint (replace host on production deployment)
+Sitemap: /sitemap.php

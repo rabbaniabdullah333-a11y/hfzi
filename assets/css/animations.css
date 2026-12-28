@@ -1,0 +1,269 @@
+/* ============================================================
+   AURA LUXURY — ANIMATIONS & EFFECTS LIBRARY
+   ============================================================ */
+
+/* ─── PARTICLE / SHIMMER ────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.shimmer-effect {
+  background: linear-gradient(90deg, transparent 25%, rgba(212,175,55,0.08) 50%, transparent 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--card-bg) 25%, var(--card-bg2) 50%, var(--card-bg) 75%);
+  background-size: 400% 100%;
+  animation: skeletonWave 1.6s ease infinite;
+  border-radius: 8px;
+}
+@keyframes skeletonWave {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── ENTRANCE ANIMATIONS ───────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInBottom {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility classes */
+.anim-fade-up  { animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+.anim-fade-down { animation: fadeInDown 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+.anim-fade-left { animation: fadeInLeft 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+.anim-fade-right { animation: fadeInRight 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+.anim-scale-in { animation: scaleIn 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* ─── FLOATING ──────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(10px); }
+}
+.float  { animation: float 3s ease-in-out infinite; }
+.float2 { animation: floatReverse 3.5s ease-in-out infinite 0.5s; }
+
+/* ─── GLOW / PULSE ──────────────────────────────────────────── */
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.3); }
+  50%       { box-shadow: 0 0 40px rgba(212,175,55,0.7); }
+}
+@keyframes glowText {
+  0%, 100% { text-shadow: 0 0 10px rgba(212,175,55,0.3); }
+  50%       { text-shadow: 0 0 30px rgba(212,175,55,0.8); }
+}
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Button ripple */
+.btn-ripple { position: relative; overflow: hidden; }
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-ripple:active::after { animation: ripple 0.5s ease; }
+
+/* ─── GRADIENT BORDER ───────────────────────────────────────── */
+.gold-border {
+  position: relative;
+}
+.gold-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #d4af37, #a0832a, #f3d060, #d4af37);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: gradRotate 4s linear infinite;
+  background-size: 200%;
+}
+@keyframes gradRotate {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── COUNTER ANIMATION ─────────────────────────────────────── */
+.counter-num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.05s;
+}
+
+/* ─── PAGE TRANSITION LOADER ────────────────────────────────── */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--dark-bg);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+#page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  letter-spacing: 8px;
+  color: var(--gold);
+  animation: glowText 1.5s ease-in-out infinite;
+}
+.loader-bar {
+  width: 120px;
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loaderSweep 1.4s ease-in-out infinite;
+}
+@keyframes loaderSweep {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ─── SCROLL PROGRESS BAR ───────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-hover));
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+/* ─── HOVER TILT ────────────────────────────────────────────── */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+/* JS adds inline style for tilt */
+
+/* ─── GOLD PARTICLE BURST ───────────────────────────────────── */
+@keyframes particleBurst {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  animation: particleBurst 0.8s ease forwards;
+}
+
+/* ─── MARQUEE / TICKER ──────────────────────────────────────── */
+.marquee-wrapper { overflow: hidden; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 20s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 32px;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.marquee-item .dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; opacity: 0.5; }
+
+/* ─── MAGNETIC BUTTON EFFECT ─── (applied via JS) */
+.magnetic-btn { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+
+/* ─── TEXT REVEAL ───────────────────────────────────────────── */
+.text-reveal {
+  overflow: hidden;
+}
+.text-reveal span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.text-reveal.visible span { transform: translateY(0); }
+
+/* ─── CURSOR SPOTLIGHT ──────────────────────────────────────── */
+.cursor-spotlight {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease, top 0.15s ease;
+}
